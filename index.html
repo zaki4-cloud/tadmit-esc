@@ -22,7 +22,6 @@
 
     .game-wrapper {
       position: relative;
-      /* ממלא את כל המסך תוך שמירה על יחס 9:16 */
       width: min(100vw, calc(100dvh * 9 / 16));
       height: min(100dvh, calc(100vw * 16 / 9));
       background: #14110e;
@@ -40,10 +39,16 @@
       align-items: center;
       padding: 10px 12px;
       background: linear-gradient(to bottom, rgba(0,0,0,0.85), rgba(0,0,0,0));
-      z-index: 20;
+      z-index: 25;
       gap: 6px;
     }
     .top-bar.visible { display: flex; }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
     .hud-pill {
       background: rgba(24, 20, 16, 0.92);
@@ -56,7 +61,14 @@
       cursor: pointer;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
+      box-shadow: 0 0 10px rgba(255, 200, 80, 0.25);
+    }
+    .hud-pill:disabled {
+      opacity: 0.4;
+      cursor: default;
+      box-shadow: none;
     }
     .timer-warning { color: #ff5c5c; border-color: #ff5c5c; }
 
@@ -78,21 +90,75 @@
       z-index: 15;
     }
 
-    /* הוטספוטים לחיצים */
-    .hotspot {
+    /* אזורי לחיצה נסתרים (מסיחים ומטרות) */
+    .decoy-zone {
       position: absolute;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 215, 100, 0.85);
-      background: rgba(255, 215, 100, 0.14);
-      box-shadow: 0 0 16px rgba(255, 200, 80, 0.85);
+      background: transparent;
       cursor: pointer;
-      animation: pulse 1.8s infinite ease-in-out;
+      z-index: 10;
+    }
+
+    .target-zone {
+      position: absolute;
+      background: transparent;
+      cursor: pointer;
       z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+
+    /* הוטספוט זוהר (נחשף בלחיצה) */
+    .target-zone.revealed, .glow-box {
+      border: 2px solid rgba(255, 215, 100, 0.92);
+      background: rgba(24, 19, 13, 0.85);
+      box-shadow: 0 0 18px rgba(255, 200, 80, 0.9), inset 0 0 10px rgba(255, 200, 80, 0.35);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    .hotspot-label {
+      display: none;
+      color: #ffd98e;
+      font-weight: bold;
+      font-size: 16px;
+      text-shadow: 0 2px 6px #000;
+      padding: 6px 12px;
+      text-align: center;
+    }
+    .target-zone.revealed .hotspot-label {
+      display: block;
     }
 
     @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.75; }
-      50% { transform: scale(1.04); opacity: 1; }
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    /* התראת מסיח קופצת */
+    .decoy-toast {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: rgba(24, 18, 14, 0.96);
+      border: 2px solid #ff6b6b;
+      box-shadow: 0 0 20px rgba(255, 80, 80, 0.7);
+      color: #ffd6d6;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 16px;
+      text-align: center;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .decoy-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
     }
 
     /* סרגל כפתורים תחתון */
@@ -100,81 +166,100 @@
       position: absolute;
       bottom: 16px; left: 14px; right: 14px;
       display: flex;
-      gap: 8px;
+      gap: 10px;
       z-index: 15;
     }
 
+    /* כפתורים בעיצוב הזוהר האחיד */
     .action-btn {
       flex: 1;
-      padding: 10px;
-      background: rgba(24, 20, 16, 0.94);
-      color: #f5ebd6;
-      border: 1px solid #c59b5f;
-      border-radius: 10px;
+      padding: 11px 12px;
+      background: rgba(24, 19, 13, 0.88);
+      color: #ffd98e;
+      border: 2px solid rgba(255, 215, 100, 0.85);
+      border-radius: 12px;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 200, 80, 0.75), inset 0 0 8px rgba(255, 200, 80, 0.25);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .action-btn.primary { background: #c59b5f; color: #1a140e; }
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+    .action-btn.primary {
+      background: rgba(38, 29, 18, 0.94);
+      color: #fff3d1;
+      border-color: #ffe082;
+      box-shadow: 0 0 18px rgba(255, 210, 90, 0.95), inset 0 0 10px rgba(255, 210, 90, 0.35);
+    }
 
     /* חלוניות קופצות */
     .modal-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.78);
+      background: rgba(0,0,0,0.75);
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 30;
     }
     .modal-overlay.open { display: flex; }
 
+    /* כרטיס הנחיה בסגנון ההוטספוט הזוהר */
     .modal-card {
-      background: #1b1612;
-      border: 1px solid #c59b5f;
+      background: rgba(24, 19, 13, 0.94);
+      border: 2px solid rgba(255, 215, 100, 0.9);
+      box-shadow: 0 0 22px rgba(255, 200, 80, 0.85), inset 0 0 12px rgba(255, 200, 80, 0.25);
       border-radius: 14px;
       padding: 16px;
       width: 100%;
-      max-height: 90%;
+      max-height: 94%;
       overflow-y: auto;
       text-align: right;
       line-height: 1.5;
-    }
-
-    .victory-logo {
-      max-width: 150px;
-      max-height: 110px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 10px;
-      margin: 0 auto 12px auto;
-      display: block;
+      color: #f5ebd6;
     }
 
     .modal-input {
       width: 100%;
       margin-top: 12px;
       padding: 11px;
-      border-radius: 8px;
-      border: 1px solid #c59b5f;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 215, 100, 0.85);
       background: #0f0c09;
-      color: #fff;
+      color: #ffd98e;
       font-size: 18px;
+      font-weight: bold;
       text-align: center;
+      box-shadow: 0 0 10px rgba(255, 200, 80, 0.3);
+    }
+
+    /* חלונית מקלדת קומפקטית ללא גלילה */
+    .keypad-card {
+      padding: 10px 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .keypad-card h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
     }
 
     .word-builder-display {
       direction: rtl;
       text-align: center;
-      font-size: 30px;
-      letter-spacing: 6px;
-      min-height: 46px;
-      line-height: 46px;
-      margin: 10px 0;
-      padding: 0 10px;
-      border-radius: 10px;
+      font-size: 24px;
+      letter-spacing: 5px;
+      min-height: 36px;
+      line-height: 36px;
+      margin: 4px 0;
+      padding: 0 8px;
+      border-radius: 8px;
       border: 1px solid #c59b5f;
       background: #0d0a08;
       color: #ffd98e;
@@ -183,25 +268,61 @@
     .arabic-keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
+      gap: 4px;
+      margin-top: 4px;
       direction: rtl;
     }
 
     .ar-key {
-      padding: 8px 4px;
-      font-size: 20px;
+      padding: 5px 2px;
+      font-size: 17px;
       font-weight: bold;
-      border-radius: 8px;
-      border: 1px solid rgba(197, 155, 95, 0.7);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 215, 100, 0.7);
       background: #261f18;
       color: #f5ebd6;
       cursor: pointer;
     }
-    .ar-key:active { background: #c59b5f; color: #1a140e; transform: scale(0.96); }
+    .ar-key:active { background: #c59b5f; color: #1a140e; transform: scale(0.95); }
 
-    .utility-row { display: flex; gap: 8px; margin-top: 8px; }
-    .feedback-msg { margin-top: 8px; font-size: 14px; font-weight: bold; min-height: 18px; }
+    .utility-row { display: flex; gap: 6px; margin-top: 6px; }
+    .keypad-card .action-btn { padding: 7px 8px; font-size: 13px; }
+    .feedback-msg { margin-top: 4px; font-size: 13px; font-weight: bold; min-height: 16px; text-align: center; }
+
+    /* מסך סיום מלא עם לוגו ברקע */
+    .victory-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      z-index: 35;
+    }
+    .victory-overlay.open {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .victory-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .victory-feedback-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(20, 15, 10, 0.88);
+      border: 2px solid rgba(255, 215, 100, 0.95);
+      box-shadow: 0 0 25px rgba(255, 200, 80, 0.95), inset 0 0 14px rgba(255, 200, 80, 0.35);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      width: 100%;
+      animation: pulse 2s infinite ease-in-out;
+    }
   </style>
 </head>
 <body>
@@ -209,10 +330,16 @@
   <div class="game-wrapper">
     <audio id="bgMusic" loop></audio>
 
+    <!-- התראת מסיח -->
+    <div id="decoyToast" class="decoy-toast">אופס, זה לא מה שחיפשת</div>
+
     <!-- סרגל עליון -->
     <div class="top-bar" id="topBar">
       <div class="hud-pill" id="timerDisplay">⏱️ 10:00</div>
-      <button class="hud-pill" id="muteBtn" onclick="toggleMute()">🔊</button>
+      <div class="top-controls">
+        <button type="button" class="hud-pill" id="backBtn" onclick="goBack()" title="חזרה מסך אחורה">↩️</button>
+        <button type="button" class="hud-pill" id="muteBtn" onclick="toggleMute()" title="שמע">🔊</button>
+      </div>
     </div>
 
     <!-- 1. מסך פתיחה -->
@@ -221,17 +348,24 @@
       <button type="button" class="start-trigger" onclick="startGame()" aria-label="START"></button>
     </div>
 
-    <!-- 2. תמונת החדר הראשי -->
+    <!-- 2. תמונת החדר הראשי (קלף על השולחן + מסיחים) -->
     <div class="scene" id="scene-room-scroll">
       <img id="img-room-scroll" class="scene-img" alt="החדר - קלף">
-      <div class="hotspot" style="top:63%; left:22%; width:58%; height:22%;" onclick="goToScene('scene-scroll')" title="בדוק את הקלף"></div>
+      <!-- מסיחים -->
+      <div class="decoy-zone" style="top:10%; left:5%; width:90%; height:48%;" onclick="triggerDecoy()"></div>
+      <div class="decoy-zone" style="top:60%; left:0%; width:20%; height:35%;" onclick="triggerDecoy()"></div>
+      <div class="decoy-zone" style="top:60%; left:82%; width:18%; height:35%;" onclick="triggerDecoy()"></div>
+      <!-- מטרה: קלף על השולחן (נחשף בלחיצה) -->
+      <div id="target-scroll" class="target-zone" style="top:63%; left:22%; width:58%; height:22%;" onclick="handleTargetClick('target-scroll', 'scene-scroll')">
+        <span class="hotspot-label">לחצו לקריאה</span>
+      </div>
     </div>
 
     <!-- 3. תמונת חידת הקלף -->
     <div class="scene" id="scene-scroll">
       <img id="img-scroll" class="scene-img" alt="חידת הקלף">
       <div class="bottom-actions">
-        <button type="button" class="action-btn primary" onclick="goToScene('scene-wall')">עבור לקיר</button>
+        <button type="button" class="action-btn primary" onclick="goToScene('scene-wall')">קליק לרשימת הברכות</button>
       </div>
     </div>
 
@@ -239,14 +373,20 @@
     <div class="scene" id="scene-wall">
       <img id="img-wall" class="scene-img" alt="קיר הברכות">
       <div class="bottom-actions">
-        <button type="button" class="action-btn primary" onclick="openCodeModal(1)">הזנת קוד מהקיר</button>
+        <button type="button" class="action-btn primary" onclick="openCodeModal(1)">מצאתי את הקוד</button>
       </div>
     </div>
 
-    <!-- 5. תמונת החדר עם המעטפה -->
+    <!-- 5. תמונת החדר עם המעטפה (+ מסיחים) -->
     <div class="scene" id="scene-room-envelope">
       <img id="img-room-envelope" class="scene-img" alt="החדר - מעטפה">
-      <div class="hotspot" style="top:73%; left:10%; width:48%; height:17%;" onclick="openLetterScene()" title="פתח את המעטפה"></div>
+      <!-- מסיחים -->
+      <div class="decoy-zone" style="top:8%; left:5%; width:90%; height:60%;" onclick="triggerDecoy()"></div>
+      <div class="decoy-zone" style="top:70%; left:60%; width:38%; height:25%;" onclick="triggerDecoy()"></div>
+      <!-- מטרה: מעטפה (נחשף בלחיצה) -->
+      <div id="target-envelope" class="target-zone" style="top:73%; left:10%; width:48%; height:17%;" onclick="handleTargetClick('target-envelope', 'scene-letter', true)">
+        <span class="hotspot-label">לחצו לפתיחת המעטפה</span>
+      </div>
     </div>
 
     <!-- 6. תמונת המכתב עם המספרים -->
@@ -254,7 +394,7 @@
       <img id="img-letter" class="scene-img" alt="המכתב והמספרים">
       <div class="bottom-actions">
         <button type="button" class="action-btn" onclick="openInfoModal(letterPromptText)">הנחיה</button>
-        <button type="button" class="action-btn primary" onclick="openCodeModal(2)">הקלדת קוד</button>
+        <button type="button" class="action-btn primary" onclick="openCodeModal(2)">מצאתי את הקוד</button>
       </div>
     </div>
 
@@ -263,14 +403,14 @@
       <img id="img-door" class="scene-img" alt="דלת המילוט">
       <div class="bottom-actions">
         <button type="button" class="action-btn" onclick="openInfoModal(doorPromptText)">הנחיה</button>
-        <button type="button" class="action-btn primary" onclick="openKeypadModal()">הרכבת 3 אותיות</button>
+        <button type="button" class="action-btn primary" onclick="openKeypadModal()">מצאתי את הקוד</button>
       </div>
     </div>
 
-    <!-- חלונית הנחיה / הודעה -->
+    <!-- חלונית הנחיה / הודעה (בסגנון הוטספוט זוהר) -->
     <div class="modal-overlay" id="infoModal">
       <div class="modal-card">
-        <p id="infoText"></p>
+        <p id="infoText" style="font-size: 16px; color: #fff3d1;"></p>
         <button type="button" class="action-btn primary" style="width:100%; margin-top:14px;" onclick="closeModal('infoModal')">הבנתי</button>
       </div>
     </div>
@@ -278,20 +418,20 @@
     <!-- חלונית הקלדת קוד -->
     <div class="modal-overlay" id="codeModal">
       <div class="modal-card">
-        <h4 id="codeModalTitle" style="color:#c59b5f;">הקלידו את הקוד</h4>
+        <h4 id="codeModalTitle" style="color:#ffd98e;">הקלידו את הקוד</h4>
         <input type="text" id="codeInput" class="modal-input" placeholder="הקלידו כאן...">
         <div id="codeFeedback" class="feedback-msg"></div>
-        <div class="utility-row">
+        <div class="utility-row" style="margin-top: 12px;">
           <button type="button" class="action-btn" onclick="closeModal('codeModal')">סגור</button>
           <button type="button" class="action-btn primary" onclick="checkCode()">בדיקה</button>
         </div>
       </div>
     </div>
 
-    <!-- חלונית לוח 28 אותיות ערביות לחידה האחרונה -->
+    <!-- חלונית לוח 28 אותיות ערביות (ללא גלילה) -->
     <div class="modal-overlay" id="keypadModal">
-      <div class="modal-card">
-        <h4 style="color:#c59b5f; text-align:center;">הרכיבו את המילה בערבית (3 אותיות)</h4>
+      <div class="modal-card keypad-card">
+        <h4 style="color:#ffd98e; text-align:center;">הרכיבו את המילה בערבית (3 אותיות)</h4>
         <div id="builtWord" class="word-builder-display"></div>
 
         <div class="arabic-keypad">
@@ -345,13 +485,13 @@
       </div>
     </div>
 
-    <!-- חלונית סיום והצלחה -->
-    <div class="modal-overlay" id="victoryModal">
-      <div class="modal-card" style="text-align:center;">
-        <img id="img-victory-logo" class="victory-logo" alt="לוגו סיום">
-        <h3 style="color:#6ee7b7; margin-bottom:10px;">כל הכבוד! יצאת לחופשי.</h3>
-        <p style="font-size:17px;">למגמת ערבית כבר נרשמת?</p>
-        <button type="button" class="action-btn primary" style="width:100%; margin-top:16px;" onclick="closeModal('victoryModal')">סגור</button>
+    <!-- מסך סיום והצלחה (לוגו מסך מלא + חיווי זוהר מעליו) -->
+    <div class="victory-overlay" id="victoryModal">
+      <img id="img-victory-logo" class="victory-bg-img" alt="לוגו סיום">
+      <div class="victory-feedback-box">
+        <h3 style="color:#ffd98e; font-size: 22px; margin-bottom:10px; text-shadow: 0 2px 8px #000;">כל הכבוד ! יצאת לחופשי</h3>
+        <p style="font-size:18px; color:#fff3d1; font-weight: bold; line-height: 1.5;">למגמת ערבית כבר נרשמת?<br>צוות ערבית מחכה לך</p>
+        <button type="button" class="action-btn primary" style="width:100%; margin-top:18px;" onclick="resetGame()">שחקו שוב</button>
       </div>
     </div>
   </div>
@@ -368,34 +508,59 @@
       doorImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/finish_letters.jpg?raw=true",
       victoryLogoImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/logo.jpg?raw=true",
 
-      wallAnswer: "194",    // עדכן לקוד הנכון מהקיר
-      letterAnswer: "1234"  // עדכן לקוד הנכון מהמכתב עם המספרים
+      wallAnswer: "192",
+      letterAnswer: "9763867"
     };
 
+    const envelopeIntroText = "השומר של החדר השאיר לכם מכתב קצר. חפשו את המעטפה בחדר ולחצו עליה כדי לקרוא את ההנחיה.";
     const letterPromptText = "השומר של החדר השאיר לכם מכתב קצר. מצאו את המילים שמקורן בערבית, קראו את המספרים שמופיעים מעליהן לפי הסדר, והקלידו את הקוד כדי לעבור לשלב הבא.";
     const doorPromptText = "כל הכבוד! הגעתם לדלת המילוט. דלת בערבית זה באב. כדי לפתוח אותה ולצאת לחופשי עליכם למצוא את האותיות שמרכיבות את המילה.";
 
-    document.getElementById('bgMusic').src = CONFIG.musicUrl;
-    document.getElementById('img-start').src = CONFIG.startImg;
-    document.getElementById('img-room-scroll').src = CONFIG.roomScrollImg;
-    document.getElementById('img-scroll').src = CONFIG.scrollImg;
-    document.getElementById('img-wall').src = CONFIG.wallImg;
-    document.getElementById('img-room-envelope').src = CONFIG.roomEnvelopeImg;
-    document.getElementById('img-letter').src = CONFIG.letterImg;
-    document.getElementById('img-door').src = CONFIG.doorImg;
-    document.getElementById('img-victory-logo').src = CONFIG.victoryLogoImg;
+    // טעינה מוקדמת של כל התמונות למניעת היעלמות בכניסה חוזרת
+    function initAssets() {
+      document.getElementById('bgMusic').src = CONFIG.musicUrl;
+      document.getElementById('img-start').src = CONFIG.startImg;
+      document.getElementById('img-room-scroll').src = CONFIG.roomScrollImg;
+      document.getElementById('img-scroll').src = CONFIG.scrollImg;
+      document.getElementById('img-wall').src = CONFIG.wallImg;
+      document.getElementById('img-room-envelope').src = CONFIG.roomEnvelopeImg;
+      document.getElementById('img-letter').src = CONFIG.letterImg;
+      document.getElementById('img-door').src = CONFIG.doorImg;
+      document.getElementById('img-victory-logo').src = CONFIG.victoryLogoImg;
+
+      Object.values(CONFIG).forEach(url => {
+        if (typeof url === 'string' && url.includes('.jpg')) {
+          const img = new Image();
+          img.src = url;
+        }
+      });
+    }
+    initAssets();
 
     let timeLeft = 600;
     let timerInterval = null;
     let isMuted = false;
     let activeCodeStage = 1;
     let currentWord = '';
+    let sceneHistory = ['scene-start'];
+    let decoyTimeout = null;
     const music = document.getElementById('bgMusic');
 
     function startGame() {
+      timeLeft = 600;
+      sceneHistory = ['scene-start'];
+      document.getElementById('timerDisplay').textContent = '⏱️ 10:00';
+      document.getElementById('timerDisplay').classList.remove('timer-warning');
       document.getElementById('topBar').classList.add('visible');
+
+      // איפוס חשיפת הוטספוטים
+      document.querySelectorAll('.target-zone').forEach(el => el.classList.remove('revealed'));
+
       goToScene('scene-room-scroll');
+      music.currentTime = 0;
       music.play().catch(() => {});
+
+      if (timerInterval) clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         timeLeft--;
         const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
@@ -410,20 +575,68 @@
       }, 1000);
     }
 
+    function resetGame() {
+      closeModal('victoryModal');
+      if (timerInterval) clearInterval(timerInterval);
+      music.pause();
+      document.getElementById('topBar').classList.remove('visible');
+      sceneHistory = ['scene-start'];
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById('scene-start').classList.add('active');
+    }
+
     function toggleMute() {
       isMuted = !isMuted;
       music.muted = isMuted;
       document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
     }
 
-    function goToScene(sceneId) {
+    function goToScene(sceneId, isBack = false) {
+      if (!isBack && sceneHistory[sceneHistory.length - 1] !== sceneId) {
+        sceneHistory.push(sceneId);
+      }
       document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
       document.getElementById(sceneId).classList.add('active');
+
+      // עדכון כפתור חזור
+      const backBtn = document.getElementById('backBtn');
+      backBtn.disabled = sceneHistory.length <= 1;
     }
 
-    function openLetterScene() {
-      goToScene('scene-letter');
-      openInfoModal(letterPromptText);
+    function goBack() {
+      if (sceneHistory.length <= 1) return;
+      sceneHistory.pop();
+      const prevScene = sceneHistory[sceneHistory.length - 1];
+      if (prevScene === 'scene-start') {
+        resetGame();
+        return;
+      }
+      goToScene(prevScene, true);
+    }
+
+    // מסיחים - הצגת הודעה כשלוחצים על אזור לא נכון
+    function triggerDecoy() {
+      const toast = document.getElementById('decoyToast');
+      toast.classList.add('show');
+      if (decoyTimeout) clearTimeout(decoyTimeout);
+      decoyTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1600);
+    }
+
+    // חשיפת הוטספוט בלחיצה ראשונה ומעבר למסך בלחיצה שנייה (או מיד לאחר החשיפה)
+    function handleTargetClick(targetId, nextSceneId, showLetterPrompt = false) {
+      const el = document.getElementById(targetId);
+      if (!el.classList.contains('revealed')) {
+        el.classList.add('revealed');
+        return;
+      }
+      if (showLetterPrompt) {
+        goToScene(nextSceneId);
+        openInfoModal(letterPromptText);
+      } else {
+        goToScene(nextSceneId);
+      }
     }
 
     function openDoorScene() {
@@ -460,7 +673,9 @@
           setTimeout(() => {
             closeModal('codeModal');
             goToScene('scene-room-envelope');
-          }, 900);
+            // הצגת ההנחיה בסגנון הוטספוט לפני המעטפה
+            openInfoModal(envelopeIntroText);
+          }, 800);
         } else {
           fb.style.color = '#fca5a5';
           fb.textContent = 'הקוד שגוי. חוזרים לקיר לבדיקה נוספת.';
@@ -476,7 +691,7 @@
           setTimeout(() => {
             closeModal('codeModal');
             openDoorScene();
-          }, 900);
+          }, 800);
         } else {
           fb.style.color = '#fca5a5';
           fb.textContent = 'הקוד שגוי. חוזרים למכתב לבדיקה נוספת.';
