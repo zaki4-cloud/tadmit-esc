@@ -344,18 +344,18 @@
 
     <!-- 1. מסך פתיחה -->
     <div class="scene active" id="scene-start">
-      <img id="img-start" class="scene-img" alt="מסך פתיחה">
+      <img id="img-start" class="scene-img" referrerpolicy="no-referrer" alt="מסך פתיחה">
       <button type="button" class="start-trigger" onclick="startGame()" aria-label="START"></button>
     </div>
 
     <!-- 2. תמונת החדר הראשי (קלף על השולחן + מסיחים) -->
     <div class="scene" id="scene-room-scroll">
-      <img id="img-room-scroll" class="scene-img" alt="החדר - קלף">
+      <img id="img-room-scroll" class="scene-img" referrerpolicy="no-referrer" alt="החדר - קלף">
       <!-- מסיחים -->
       <div class="decoy-zone" style="top:10%; left:5%; width:90%; height:48%;" onclick="triggerDecoy()"></div>
       <div class="decoy-zone" style="top:60%; left:0%; width:20%; height:35%;" onclick="triggerDecoy()"></div>
       <div class="decoy-zone" style="top:60%; left:82%; width:18%; height:35%;" onclick="triggerDecoy()"></div>
-      <!-- מטרה: קלף על השולחן (נחשף בלחיצה) -->
+      <!-- מטרה: קלף על השולחן -->
       <div id="target-scroll" class="target-zone" style="top:63%; left:22%; width:58%; height:22%;" onclick="handleTargetClick('target-scroll', 'scene-scroll')">
         <span class="hotspot-label">לחצו לקריאה</span>
       </div>
@@ -363,7 +363,7 @@
 
     <!-- 3. תמונת חידת הקלף -->
     <div class="scene" id="scene-scroll">
-      <img id="img-scroll" class="scene-img" alt="חידת הקלף">
+      <img id="img-scroll" class="scene-img" referrerpolicy="no-referrer" alt="חידת הקלף">
       <div class="bottom-actions">
         <button type="button" class="action-btn primary" onclick="goToScene('scene-wall')">קליק לרשימת הברכות</button>
       </div>
@@ -371,7 +371,7 @@
 
     <!-- 4. תמונת הקיר -->
     <div class="scene" id="scene-wall">
-      <img id="img-wall" class="scene-img" alt="קיר הברכות">
+      <img id="img-wall" class="scene-img" referrerpolicy="no-referrer" alt="קיר הברכות">
       <div class="bottom-actions">
         <button type="button" class="action-btn primary" onclick="openCodeModal(1)">מצאתי את הקוד</button>
       </div>
@@ -379,11 +379,11 @@
 
     <!-- 5. תמונת החדר עם המעטפה (+ מסיחים) -->
     <div class="scene" id="scene-room-envelope">
-      <img id="img-room-envelope" class="scene-img" alt="החדר - מעטפה">
+      <img id="img-room-envelope" class="scene-img" referrerpolicy="no-referrer" alt="החדר - מעטפה">
       <!-- מסיחים -->
       <div class="decoy-zone" style="top:8%; left:5%; width:90%; height:60%;" onclick="triggerDecoy()"></div>
       <div class="decoy-zone" style="top:70%; left:60%; width:38%; height:25%;" onclick="triggerDecoy()"></div>
-      <!-- מטרה: מעטפה (נחשף ומציג "לחצו לפתיחת המעטפה" רק בלחיצה על המעטפה) -->
+      <!-- מטרה: מעטפה -->
       <div id="target-envelope" class="target-zone" style="top:73%; left:10%; width:48%; height:17%;" onclick="handleTargetClick('target-envelope', 'scene-letter', true)">
         <span class="hotspot-label">לחצו לפתיחת המעטפה</span>
       </div>
@@ -391,7 +391,7 @@
 
     <!-- 6. תמונת המכתב עם המספרים -->
     <div class="scene" id="scene-letter">
-      <img id="img-letter" class="scene-img" alt="המכתב והמספרים">
+      <img id="img-letter" class="scene-img" referrerpolicy="no-referrer" alt="המכתב והמספרים">
       <div class="bottom-actions">
         <button type="button" class="action-btn" onclick="openInfoModal(letterPromptText)">הנחיה</button>
         <button type="button" class="action-btn primary" onclick="openCodeModal(2)">מצאתי את הקוד</button>
@@ -400,14 +400,14 @@
 
     <!-- 7. חידה אחרונה: דלת המילוט והאותיות -->
     <div class="scene" id="scene-door">
-      <img id="img-door" class="scene-img" alt="דלת המילוט">
+      <img id="img-door" class="scene-img" referrerpolicy="no-referrer" alt="דלת המילוט">
       <div class="bottom-actions">
         <button type="button" class="action-btn" onclick="openInfoModal(doorPromptText)">הנחיה</button>
         <button type="button" class="action-btn primary" onclick="openKeypadModal()">מצאתי את הקוד</button>
       </div>
     </div>
 
-    <!-- חלונית הנחיה / הודעה (בסגנון הוטספוט זוהר) -->
+    <!-- חלונית הנחיה / הודעה -->
     <div class="modal-overlay" id="infoModal">
       <div class="modal-card">
         <p id="infoText" style="font-size: 16px; color: #fff3d1;"></p>
@@ -428,7 +428,7 @@
       </div>
     </div>
 
-    <!-- חלונית לוח 28 אותיות ערביות (ללא גלילה) -->
+    <!-- חלונית לוח 28 אותיות ערביות -->
     <div class="modal-overlay" id="keypadModal">
       <div class="modal-card keypad-card">
         <h4 style="color:#ffd98e; text-align:center;">הרכיבו את המילה בערבית (3 אותיות)</h4>
@@ -485,9 +485,9 @@
       </div>
     </div>
 
-    <!-- מסך סיום והצלחה (לוגו מסך מלא + חיווי זוהר מעליו) -->
+    <!-- מסך סיום והצלחה -->
     <div class="victory-overlay" id="victoryModal">
-      <img id="img-victory-logo" class="victory-bg-img" alt="לוגו סיום">
+      <img id="img-victory-logo" class="victory-bg-img" referrerpolicy="no-referrer" alt="לוגו סיום">
       <div class="victory-feedback-box">
         <h3 style="color:#ffd98e; font-size: 22px; margin-bottom:10px; text-shadow: 0 2px 8px #000;">כל הכבוד ! יצאת לחופשי</h3>
         <p style="font-size:18px; color:#fff3d1; font-weight: bold; line-height: 1.5;">למגמת ערבית כבר נרשמת?<br>צוות ערבית מחכה לך</p>
@@ -497,16 +497,18 @@
   </div>
 
   <script>
+    const BASE = "https://raw.githubusercontent.com/zaki4-cloud/tadmit-esc/b179fd25c8dda01d5aed354cfdc8a1910af51e04/";
+
     const CONFIG = {
-      musicUrl: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/Escaperokm%20background.mp3?raw=true",
-      startImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/opening.jpg?raw=true",
-      roomScrollImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/open_room.jpg?raw=true",
-      scrollImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/riddle1%20.jpg?raw=true",
-      wallImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/wall.jpg?raw=true",
-      roomEnvelopeImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/main_letter.jpg?raw=true",
-      letterImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/letter%20riddle.jpg?raw=true",
-      doorImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/finish_letters.jpg?raw=true",
-      victoryLogoImg: "https://github.com/zaki4-cloud/tadmit-esc/blob/b179fd25c8dda01d5aed354cfdc8a1910af51e04/logo.jpg?raw=true",
+      musicUrl: BASE + "Escaperokm%20background.mp3",
+      startImg: BASE + "opening.jpg",
+      roomScrollImg: BASE + "open_room.jpg",
+      scrollImg: BASE + "riddle1%20.jpg",
+      wallImg: BASE + "wall.jpg",
+      roomEnvelopeImg: BASE + "main_letter.jpg",
+      letterImg: BASE + "letter%20riddle.jpg",
+      doorImg: BASE + "finish_letters.jpg",
+      victoryLogoImg: BASE + "logo.jpg",
 
       wallAnswer: "192",
       letterAnswer: "9763867"
@@ -516,23 +518,27 @@
     const letterPromptText = "השומר של החדר השאיר לכם מכתב קצר. מצאו את המילים שמקורן בערבית, קראו את המספרים שמופיעים מעליהן לפי הסדר, והקלידו את הקוד כדי לעבור לשלב הבא.";
     const doorPromptText = "כל הכבוד! הגעתם לדלת המילוט. דלת בערבית זה באב. כדי לפתוח אותה ולצאת לחופשי עליכם למצוא את האותיות שמרכיבות את המילה.";
 
+    function attachRetry(imgId, url) {
+      const el = document.getElementById(imgId);
+      el.onerror = function() {
+        if (!this.dataset.retried) {
+          this.dataset.retried = "1";
+          setTimeout(() => { this.src = url + "?t=" + Date.now(); }, 600);
+        }
+      };
+      el.src = url;
+    }
+
     function initAssets() {
       document.getElementById('bgMusic').src = CONFIG.musicUrl;
-      document.getElementById('img-start').src = CONFIG.startImg;
-      document.getElementById('img-room-scroll').src = CONFIG.roomScrollImg;
-      document.getElementById('img-scroll').src = CONFIG.scrollImg;
-      document.getElementById('img-wall').src = CONFIG.wallImg;
-      document.getElementById('img-room-envelope').src = CONFIG.roomEnvelopeImg;
-      document.getElementById('img-letter').src = CONFIG.letterImg;
-      document.getElementById('img-door').src = CONFIG.doorImg;
-      document.getElementById('img-victory-logo').src = CONFIG.victoryLogoImg;
-
-      Object.values(CONFIG).forEach(url => {
-        if (typeof url === 'string' && url.includes('.jpg')) {
-          const img = new Image();
-          img.src = url;
-        }
-      });
+      attachRetry('img-start', CONFIG.startImg);
+      attachRetry('img-room-scroll', CONFIG.roomScrollImg);
+      attachRetry('img-scroll', CONFIG.scrollImg);
+      attachRetry('img-wall', CONFIG.wallImg);
+      attachRetry('img-room-envelope', CONFIG.roomEnvelopeImg);
+      attachRetry('img-letter', CONFIG.letterImg);
+      attachRetry('img-door', CONFIG.doorImg);
+      attachRetry('img-victory-logo', CONFIG.victoryLogoImg);
     }
     initAssets();
 
