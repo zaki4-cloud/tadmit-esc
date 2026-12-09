@@ -73,15 +73,18 @@
     .timer-warning { color: #ff5c5c; border-color: #ff5c5c; }
 
     /* סצנות */
-    .scene { position: absolute; inset: 0; display: none; }
+    .scene { position: absolute; inset: 0; display: none; background: #0d0b09; }
     .scene.active { display: block; }
     .scene-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* התאמה ייעודית לתמונת המכתב כך שהכפתורים לא יכסו את הטקסט */
+    /* התאמה ייעודית לתמונת המכתב כך שהכפתורים לא יכסו את הטקסט וללא פס לבן */
     .letter-img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      object-position: center;
       padding-bottom: 68px;
-      background: #14110e;
+      background: #0d0b09;
     }
 
     /* כפתור START במסך הפתיחה */
@@ -210,7 +213,7 @@
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 12px;
+      padding: 10px;
       z-index: 30;
     }
     .modal-overlay.open { display: flex; }
@@ -223,7 +226,7 @@
       border-radius: 14px;
       padding: 16px;
       width: 100%;
-      max-height: 94%;
+      max-height: 96%;
       overflow-y: auto;
       text-align: right;
       line-height: 1.5;
@@ -244,27 +247,29 @@
       box-shadow: 0 0 10px rgba(255, 200, 80, 0.3);
     }
 
-    /* חלונית מקלדת קומפקטית ללא גלילה */
+    /* חלונית מקלדת קומפקטית כך שכל הכפתורים נראים במלואם */
     .keypad-card {
-      padding: 10px 12px;
-      overflow: hidden;
+      padding: 8px 10px;
+      max-height: 98%;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .keypad-card h4 {
-      font-size: 15px;
-      margin-bottom: 4px;
+      font-size: 14px;
+      margin-bottom: 2px;
+      line-height: 1.25;
     }
 
     .word-builder-display {
       direction: rtl;
       text-align: center;
-      font-size: 24px;
+      font-size: 22px;
       letter-spacing: 5px;
-      min-height: 36px;
-      line-height: 36px;
-      margin: 4px 0;
+      min-height: 32px;
+      line-height: 32px;
+      margin: 3px 0;
       padding: 0 8px;
       border-radius: 8px;
       border: 1px solid #c59b5f;
@@ -275,14 +280,15 @@
     .arabic-keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      margin-top: 4px;
+      gap: 3px;
+      margin-top: 3px;
       direction: rtl;
     }
 
     .ar-key {
-      padding: 5px 2px;
-      font-size: 17px;
+      padding: 3px 2px;
+      font-size: 16px;
+      line-height: 1.25;
       font-weight: bold;
       border-radius: 6px;
       border: 1px solid rgba(255, 215, 100, 0.7);
@@ -292,9 +298,9 @@
     }
     .ar-key:active { background: #c59b5f; color: #1a140e; transform: scale(0.95); }
 
-    .utility-row { display: flex; gap: 6px; margin-top: 6px; }
-    .keypad-card .action-btn { padding: 7px 8px; font-size: 13px; }
-    .feedback-msg { margin-top: 4px; font-size: 13px; font-weight: bold; min-height: 16px; text-align: center; }
+    .utility-row { display: flex; gap: 6px; margin-top: 4px; }
+    .keypad-card .action-btn { padding: 6px 8px; font-size: 13px; border-radius: 9px; }
+    .feedback-msg { margin-top: 2px; font-size: 12px; font-weight: bold; min-height: 14px; line-height: 1.2; text-align: center; }
 
     /* מסך סיום מלא עם לוגו ברקע */
     .victory-overlay {
