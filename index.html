@@ -70,6 +70,15 @@
       cursor: default;
       box-shadow: none;
     }
+    #backBtn {
+      border-color: #ffd98e;
+      color: #ffd98e;
+      box-shadow: 0 0 12px rgba(255, 215, 100, 0.45);
+      padding: 6px 12px;
+    }
+    #backBtn:disabled {
+      box-shadow: none;
+    }
     .timer-warning { color: #ff5c5c; border-color: #ff5c5c; }
 
     /* סצנות */
@@ -350,7 +359,7 @@
     <div class="top-bar" id="topBar">
       <div class="hud-pill" id="timerDisplay">⏱️ 10:00</div>
       <div class="top-controls">
-        <button type="button" class="hud-pill" id="backBtn" onclick="goBack()" title="חזרה מסך אחורה">↩️</button>
+        <button type="button" class="hud-pill" id="backBtn" onclick="goBack()" title="חזרה מסך אחורה">↩️ back</button>
         <button type="button" class="hud-pill" id="muteBtn" onclick="toggleMute()" title="שמע">🔊</button>
       </div>
     </div>
